@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ANON WHISTLEBLOWER">
+  <title>// ANON WHISTLEBLOWER</title>
+  <rect width="512" height="512" fill="#000"/>
+
+  <!-- Corner brackets (CRT scope frame, same as other Anon app icons) -->
+  <g stroke="#00c853" stroke-width="10" stroke-linecap="square" fill="none">
+    <polyline points="44,108 44,44 108,44"/>
+    <polyline points="404,44 468,44 468,108"/>
+    <polyline points="468,404 468,468 404,468"/>
+    <polyline points="108,468 44,468 44,404"/>
+  </g>
+
+  <!-- "//" prefix in top-left, matches other Anon icons -->
+  <text x="74" y="98" font-family="'Courier New','Lucida Console',monospace" font-size="36" font-weight="bold" fill="#00c853" letter-spacing="2">//</text>
+
+  <!-- ── WHISTLE BODY ──
+       Horizontal barrel with mouthpiece on the right (blow end), top labium slot,
+       and lanyard ring on the left. The viewer "reads" the icon left-to-right:
+       lanyard / sound / barrel / mouthpiece. -->
+  <g stroke="#00c853" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Main barrel -->
+    <rect x="138" y="252" width="232" height="80" rx="20" ry="20"/>
+
+    <!-- Mouthpiece flare (right end, narrows out) -->
+    <path d="M 370,260
+             L 432,236
+             L 458,236
+             L 458,348
+             L 432,348
+             L 370,324 Z"/>
+
+    <!-- Labium / blowhole slot on top of the barrel -->
+    <rect x="208" y="232" width="80" height="22" rx="6" ry="6" fill="#000"/>
+
+    <!-- Lanyard ring (left end) -->
+    <circle cx="118" cy="292" r="22"/>
+    <!-- ring eyelet on barrel -->
+    <line x1="138" y1="292" x2="148" y2="292" stroke-width="10"/>
+
+  </g>
+
+  <!-- ── SOUND WAVES emanating up + out from the labium ── -->
+  <g stroke="#00c853" fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M 200,210 q 24,-40 60,-40 q 36,0 60,40"/>
+    <path d="M 168,180 q 38,-72 92,-72 q 54,0 92,72"/>
+    <path d="M 136,148 q 52,-100 124,-100 q 72,0 124,100" opacity="0.55"/>
+  </g>
+</svg>

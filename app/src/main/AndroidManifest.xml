@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Network access (Tor SOCKS proxy on localhost; the actual outbound bytes leave via Tor) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Audio recording for voice attachments (Phase 4) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Foreground service for embedded Tor (Phase 2) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Biometric for app-lock (Phase 5) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- We deliberately do NOT request:
+         - ACCESS_FINE_LOCATION / COARSE — sources should never tag their submissions
+         - READ_EXTERNAL_STORAGE — use Storage Access Framework instead (per-file scoped)
+         - CAMERA — sources can attach existing photos; in-app capture leaks more device fingerprint
+         - INTERNET-related permissions beyond what Tor needs
+    -->
+
+    <application
+        android:name=".AnonWhistleApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:ignore="DataExtractionRules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AnonWhistle"
+        android:requestLegacyExternalStorage="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- singleTop (NOT singleTask) so LockActivity reuses an existing
+             instance and stays in MainActivity's task. singleTask would put
+             LockActivity in its own task and break the "finish() to return
+             to MainActivity underneath" unlock dance. -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.AnonWhistle" />
+
+        <activity
+            android:name=".SecurityActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AnonWhistle" />
+
+    </application>
+
+</manifest>

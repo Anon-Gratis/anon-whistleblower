@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name is also defined via build.gradle resValue; keeping it here lets the
+         designer/preview tool render correctly. resValue wins at build time. -->
+    <string name="app_name">Anon WhistleBlower</string>
+
+    <!-- Top banner -->
+    <string name="banner_title">// ANON WHISTLEBLOWER</string>
+    <string name="banner_subtitle">Anonymous tip submission · Tor-only</string>
+    <string name="tor_status_warming">[ Tor bootstrapping… ]</string>
+    <string name="tor_status_ready">[ Tor circuit ready ]</string>
+    <string name="tor_status_disconnected">[ Tor disconnected ]</string>
+
+    <!-- Pre-flight warning shown above the form -->
+    <string name="warn_preflight">Before you submit:\n· Use this app ONLY over a network you don\'t mind being tied to. The app routes via Tor, but the device itself is yours.\n· Don\'t write anything that identifies you — names, dates, places only you\'d know, screenshots with your username in the corner.\n· Strip metadata. The app removes EXIF from photos before send; double-check no document carries your author name.\n· If under threat now, use the PANIC button in the menu — wipes drafts and your tip-receipt locally.</string>
+
+    <!-- 12 GlobaLeaks Default questionnaire fields -->
+    <string name="q_summary_label">Summary</string>
+    <string name="q_summary_hint">Summarize your report in a few words.</string>
+    <string name="q_detail_label">Details</string>
+    <string name="q_detail_hint">Describe what happened in detail. Be specific about what, when, where, who.</string>
+    <string name="q_where_label">Where</string>
+    <string name="q_where_hint">Where did the facts happen? (City, organization, address — avoid info only you\'d know)</string>
+    <string name="q_when_label">When</string>
+    <string name="q_when_hint">When did the facts happen? (Approximate dates are fine)</string>
+    <string name="q_involvement_label">Your involvement</string>
+    <string name="q_involvement_hint">How are you involved? (witness · victim · participant · external observer · prefer not to say)</string>
+    <string name="q_evidence_yn_label">Evidence?</string>
+    <string name="q_evidence_yn_hint">Do you have evidence to support your report? (yes / no)</string>
+    <string name="q_evidence_desc_label">Evidence description</string>
+    <string name="q_evidence_desc_hint">Describe the evidence you\'re attaching. What does each file show?</string>
+    <string name="q_reported_elsewhere_yn_label">Reported elsewhere?</string>
+    <string name="q_reported_elsewhere_yn_hint">Have you reported these facts to other organizations or media? (yes / no)</string>
+    <string name="q_reported_elsewhere_who_label">Who else have you told</string>
+    <string name="q_reported_elsewhere_who_hint">List the organizations / individuals you have informed (if any).</string>
+    <string name="q_other_outcome_label">Outcome of prior reports</string>
+    <string name="q_other_outcome_hint">If others investigated your claims, what was the outcome?</string>
+    <string name="q_desired_outcome_label">Desired outcome</string>
+    <string name="q_desired_outcome_hint">What outcome do you want from our support?</string>
+
+    <!-- Buttons + menu -->
+    <string name="action_attach">[ + ATTACH EVIDENCE ]</string>
+    <string name="action_record">[ ● RECORD VOICE NOTE ]</string>
+    <string name="action_submit">[ → SUBMIT TIP ]</string>
+    <string name="action_save_draft">[ SAVED LOCALLY · ENCRYPTED ]</string>
+    <string name="action_panic">[ PANIC · WIPE ]</string>
+
+    <!-- Confirmations + errors -->
+    <string name="dialog_submit_title">Submit this tip?</string>
+    <string name="dialog_submit_message">Once submitted, this report goes to the recipients on the anon.gratis tip portal. You will receive a one-time tip receipt to check for replies. WRITE IT DOWN somewhere offline. There is no recovery if you lose it.</string>
+    <string name="dialog_submit_confirm">Yes, submit</string>
+    <string name="dialog_submit_cancel">No, keep editing</string>
+    <string name="receipt_title">// TIP RECEIPT</string>
+    <string name="receipt_body">Save this receipt offline. It\'s the only way to come back and read responses. We do not log it; you cannot recover it.</string>
+    <string name="error_tor_not_ready">Tor isn\'t ready yet. Wait for the green [ Tor circuit ready ] banner before submitting.</string>
+    <string name="error_submission_failed">Submission failed. Don\'t retry over a different network — wait and try again from the same Tor session.</string>
+
+    <!-- Panic confirmation -->
+    <string name="dialog_panic_title">Wipe local draft + receipt?</string>
+    <string name="dialog_panic_message">This deletes your in-progress draft, attached files cached locally, and any tip receipt you have. The server-side submission (if you already sent it) is NOT deleted. Continue?</string>
+    <string name="dialog_panic_confirm">Yes, wipe</string>
+    <string name="dialog_panic_cancel">Cancel</string>
+
+    <!-- Attachments -->
+    <string name="attachment_exif_stripped">EXIF stripped</string>
+    <string name="attachment_voice_distorted">Voice anonymized · irreversible</string>
+    <string name="attachment_remove">REMOVE</string>
+    <string name="attachment_ingest_failed">Couldn\'t add that file. It might be on cloud storage that\'s offline, or your device denied read access.</string>
+    <string name="attachment_uploading">Uploading attachments through Tor… (%1$d of %2$d)</string>
+    <string name="submitting_pow1">Step 1 of 3: solving anti-spam puzzle…</string>
+    <string name="submitting_session">Step 2 of 3: opening anonymous session…</string>
+    <string name="submitting_payload">Step 3 of 3: encrypting + sending your tip…</string>
+
+    <!-- Lock screen + security settings (Phase 5) -->
+    <string name="lock_error_incorrect">incorrect PIN</string>
+    <string name="lock_biometric_title">Unlock Anon WhistleBlower</string>
+    <string name="lock_biometric_subtitle">Use your biometric to unlock</string>
+    <string name="lock_panic_title">// PANIC WIPE</string>
+    <string name="lock_panic_message">This deletes your in-progress draft, every cached attachment + voice note, and the PIN itself. The next launch will look like a fresh install. This does NOT delete the server-side submission if you already sent one.</string>
+    <string name="lock_panic_confirm">Yes, wipe everything</string>
+    <string name="lock_panic_cancel">Cancel</string>
+    <string name="security_link">[ // SECURITY ]</string>
+
+    <!-- Voice recording (Phase 4) -->
+    <string name="record_dialog_title">// VOICE NOTE</string>
+    <string name="record_dialog_subtitle">Your voice is being anonymized in real time: phase scrambled per FFT frame + ring-mod. The on-disk file is the distorted version — there is no \"original\" anywhere on this device, and no inverse exists.</string>
+    <string name="record_elapsed">%1$d s recorded</string>
+    <string name="record_stop">[ ■ STOP + ATTACH ]</string>
+    <string name="record_discard">DISCARD</string>
+    <string name="record_permission_required">Microphone permission is required to record a voice note. The recording is anonymized before it ever leaves the mic buffer — the raw signal is never saved to disk.</string>
+    <string name="record_permission_denied">Without microphone permission this app can\'t record voice notes. You can still submit text + file attachments.</string>
+</resources>

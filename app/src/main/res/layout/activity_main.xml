@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/anon_black"
+    android:fitsSystemWindows="true">
+
+    <!-- ── TOP BANNER ── -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/anon_darker"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/banner_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/banner_title"
+                android:textColor="@color/anon_white"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/security_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/security_link"
+                android:textColor="@color/anon_mid"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:textSize="11sp"
+                android:padding="6dp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/banner_subtitle"
+            android:textColor="@color/anon_mid"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.08"
+            android:textSize="11sp"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tor_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tor_status_warming"
+            android:textColor="@color/anon_red"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.08"
+            android:textSize="11sp"
+            android:layout_marginTop="6dp" />
+    </LinearLayout>
+
+    <!-- ── SCROLLING FORM ── -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbarThumbVertical="@color/anon_mid_dim">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Pre-flight warning block (red bar on left) -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/anon_darker"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@color/anon_red"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/warn_preflight"
+                    android:textColor="@color/anon_white"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:lineSpacingMultiplier="1.4" />
+            </LinearLayout>
+
+            <!-- 12 form fields, generated in code from QuestionnaireField list below.
+                 Each follows the pattern: <label> + <EditText multi-line>. -->
+            <LinearLayout
+                android:id="@+id/form_container"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- Attachment list (Phase 3 will populate) -->
+            <TextView
+                android:id="@+id/attachments_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="// EVIDENCE"
+                android:textColor="@color/anon_white"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/attachments_list"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/btn_attach"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_attach"
+                android:fontFamily="monospace"
+                android:textColor="@color/anon_white"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/btn_record"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_record"
+                android:fontFamily="monospace"
+                android:textColor="@color/anon_white"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/draft_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_save_draft"
+                android:textColor="@color/anon_mid"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ── BOTTOM BAR ── -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:background="@color/anon_darker">
+
+        <Button
+            android:id="@+id/btn_panic"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/action_panic"
+            android:fontFamily="monospace"
+            android:textColor="@color/anon_red"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btn_submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:text="@string/action_submit"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:backgroundTint="@color/anon_white"
+            android:textColor="@color/anon_black"
+            android:layout_marginStart="6dp"
+            android:enabled="false" />
+    </LinearLayout>
+
+</LinearLayout>
